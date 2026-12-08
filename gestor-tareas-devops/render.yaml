@@ -1,0 +1,25 @@
+# Blueprint de Render: infraestructura descrita como código (IaC básica).
+# Define el servicio web, la base de datos y la regla de despliegue continuo.
+services:
+  - type: web
+    name: gestor-tareas-devops
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app
+    healthCheckPath: /health
+    # Despliegue continuo: Render solo despliega si pasan los checks de GitHub Actions
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gestor-tareas-db
+          property: connectionString
+
+databases:
+  # Plan gratuito: vence 30 días después de crearse (ver README)
+  - name: gestor-tareas-db
+    plan: free
