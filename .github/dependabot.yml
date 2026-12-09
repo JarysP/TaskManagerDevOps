@@ -1,0 +1,12 @@
+# DevSecOps básico: Dependabot revisa semanalmente las dependencias
+# de Python y las acciones de GitHub, y abre PR cuando hay versiones nuevas.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/gestor-tareas-devops"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
