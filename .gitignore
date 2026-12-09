@@ -1,0 +1,21 @@
+# Entornos y caches de Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Base de datos local
+instance/
+*.db
+
+# Variables de entorno (nunca subir credenciales)
+.env
+
+# Sistema operativo / editores
+.DS_Store
+.vscode/
+.idea/
