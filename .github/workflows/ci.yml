@@ -1,0 +1,41 @@
+# Pipeline de integración continua (CI) del Gestor de Tareas.
+# Se ejecuta en cada push y en cada pull request hacia main.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    # El código del proyecto está en esta carpeta del repositorio
+    working-directory: gestor-tareas-devops
+
+jobs:
+  pruebas:
+    name: Pruebas automatizadas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: gestor-tareas-devops/requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Ejecutar pruebas con cobertura
+        run: pytest --cov=app --cov-report=term-missing
